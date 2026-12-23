@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crate — Personal Vinyl Record Collection Manager</title>
+  <meta name="description" content="Crate is a local-first, open-source desktop and self-hosted vinyl record collection manager with Discogs metadata lookup and optional Google Drive backups." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121110;
+        --surface: #1c1917;
+        --text: #fafaf9;
+        --muted: #a8a29e;
+        --border: #292524;
+        --accent: #f59e0b;
+        --accent-hover: #fbbf24;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    .hero {
+      text-align: center;
+      padding: 56px 0 40px;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.3rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 600px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 24px 0 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+    .section p, .section li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section code {
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+    footer a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Crate app icon" />
+        <span>Crate</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="https://github.com/gaspardhsu/crate" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/gaspardhsu/crate/releases" target="_blank" rel="noopener">Downloads</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="./icon.png" alt="Crate Vinyl Collection Manager Icon" />
+      <h1>Crate</h1>
+      <p class="subtitle">
+        A local-first, open-source personal vinyl record collection manager for macOS, Windows, and self-hosted NAS Docker.<br />
+        本機優先的開源個人黑膠唱片收藏管理系統。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/gaspardhsu/crate/releases" target="_blank" rel="noopener">
+          Download Latest Release
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/gaspardhsu/crate" target="_blank" rel="noopener">
+          View Source on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Core Features">
+      <div class="card">
+        <h3>Local-First Privacy</h3>
+        <p>Your collection database (SQLite) and cover artwork live directly on your own computer or NAS—never on third-party servers.</p>
+      </div>
+      <div class="card">
+        <h3>Discogs Metadata Lookup</h3>
+        <p>Search releases by barcode, catalog number, artist, or title to auto-fill tracklists, pressing info, and high-res cover art.</p>
+      </div>
+      <div class="card">
+        <h3>Optional Google Drive Backup</h3>
+        <p>Export encrypted or standard <code>.zip</code> backups and restore them directly from your own Google Drive <code>Crate Backups</code> folder.</p>
+      </div>
+      <div class="card">
+        <h3>Cross-Device &amp; Self-Hosted</h3>
+        <p>Use standalone desktop apps on macOS &amp; Windows, or deploy on Synology / Docker with iOS &amp; Android PWA support.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How Crate Uses Google Drive</h2>
+      <p>
+        Google Drive integration in Crate is completely optional. When you choose to connect your Google account, Crate requests only the minimal, non-sensitive
+        <code>https://www.googleapis.com/auth/drive.file</code> scope so that it can:
+      </p>
+      <ul>
+        <li>Create a dedicated <code>Crate Backups</code> folder in your own Google Drive.</li>
+        <li>Upload your collection backup archives (<code>.zip</code>) created by Crate.</li>
+        <li>List and download only the backup archives created by Crate when you choose to restore.</li>
+      </ul>
+      <p>
+        Crate cannot view, modify, or delete any other files in your Google Drive, and the developer does not operate any server that receives your data.
+        Read the full <a href="./privacy.html">Privacy Policy</a> for details.
+      </p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Crate (MIT License) · Maintained by gaspardhsu</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./terms.html">Terms of Service</a> ·
+      <a href="https://github.com/gaspardhsu/crate" target="_blank" rel="noopener">GitHub Repository</a>
+    </span>
+  </footer>
+</body>
+</html>

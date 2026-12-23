@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Crate</title>
+  <meta name="description" content="Terms of Service for Crate, an open-source vinyl record collection manager." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #b45309;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121110;
+        --surface: #1c1917;
+        --text: #fafaf9;
+        --muted: #a8a29e;
+        --border: #292524;
+        --accent: #f59e0b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    main { padding: 36px 0 48px; }
+    article { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+    h2 { margin: 24px 0 8px; font-size: 1.15rem; border-top: 1px solid var(--border); padding-top: 18px; }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    strong { color: var(--text); }
+    a { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Crate app icon" />
+        <span>Crate</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html"><strong>Terms of Service</strong></a>
+        <a href="https://github.com/gaspardhsu/crate" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <h1>Terms of Service</h1>
+      <p class="updated">Effective Date: December 23, 2026 · Application: <strong>Crate</strong></p>
+
+      <h2>1. License &amp; Open-Source Use</h2>
+      <p>
+        <strong>Crate</strong> is free, open-source software distributed under the
+        <a href="https://github.com/gaspardhsu/crate/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+        By downloading or using Crate, you agree to abide by the MIT License and these Terms of Service.
+      </p>
+
+      <h2>2. User Responsibility &amp; Local Data</h2>
+      <p>
+        Crate runs locally on your device or self-hosted server. You are solely responsible for maintaining backups of your collection database and keeping your local device, NAS credentials, Discogs API tokens, and optional backup passwords secure.
+      </p>
+
+      <h2>3. Third-Party Services</h2>
+      <p>
+        Optional integrations with Google Drive and Discogs are subject to their respective Terms of Service and API rate limits. Crate is an independent project and is not affiliated with, endorsed by, or sponsored by Google LLC or Discogs.
+      </p>
+
+      <h2>4. Disclaimer of Warranty</h2>
+      <p>
+        Crate is provided "AS IS", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages, or data loss arising from the use of the software.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions or feedback can be submitted via
+        <a href="https://github.com/gaspardhsu/crate/issues" target="_blank" rel="noopener">https://github.com/gaspardhsu/crate/issues</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Crate · <a href="./">Back to Crate Home</a></span>
+    <span><a href="./privacy.html">Privacy Policy</a> · <a href="https://github.com/gaspardhsu/crate" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</body>
+</html>
