@@ -1,0 +1,21 @@
+services:
+  vinyl-archive:
+    build: .
+    image: vinyl-archive:latest
+    container_name: vinyl-archive
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      # 所有資料庫 (data/vinyl.db)、憑證與封面圖 (covers/) 都會儲存在此本機資料夾
+      - ./storage:/app/storage
+      # 唯讀掛載程式碼與前端介面：日後覆蓋檔案只需按「重新啟動」3 秒生效，無須重編映像檔
+      - ./app:/app/app:ro
+      - ./static:/app/static:ro
+    environment:
+      - VINYL_DATA_DIR=/app/storage
+      - TZ=Asia/Taipei
+      # 選配登入密碼鎖：設定後每次新裝置開啟皆須輸入密碼；留空則不鎖定
+      - APP_ACCESS_PASSWORD=${APP_ACCESS_PASSWORD:-}
+      # 若需自行變更 Session 簽章金鑰可選填（留空會自動依密碼安全衍生）
+      - APP_AUTH_SECRET=${APP_AUTH_SECRET:-}

@@ -1,0 +1,29 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local personal data, tokens & covers (mounted at runtime via /app/storage)
+.env
+.env.nas
+app/_oauth_builtin.py
+data/
+covers/
+backups/
+storage/
+
+# Desktop-only launcher & packaging artifacts
+desktop_main.py
+requirements-desktop.txt
+build/
+dist/
+packaging/
+
+# Tests & docs
+tests/
+*.md
+.DS_Store
+Thumbs.db
+.git/

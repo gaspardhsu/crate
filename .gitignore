@@ -1,0 +1,37 @@
+# Environment variables & local built-in OAuth credentials
+.env
+app/_oauth_builtin.py
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# SQLite database files & local OAuth tokens
+data/vinyl.db
+data/vinyl.db-journal
+data/vinyl.db-shm
+data/vinyl.db-wal
+data/gdrive_token.json
+data/discogs_token.json
+data/desktop_config.json
+data/desktop.log
+
+# PyInstaller build outputs
+build/
+dist/
+*.egg-info/
+
+# Local planning notes
+mvp.md
+
+# Local cover images & backups
+covers/*
+!covers/.gitkeep
+backups/*
+
+# OS files
+.DS_Store
+Thumbs.db
